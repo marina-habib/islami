@@ -8,5 +8,10 @@ class AppTheme {
       selectedItemColor: AppColors.white,
       unselectedItemColor: AppColors.black,
     ),
+    appBarTheme: AppBarTheme(
+      centerTitle: true,
+      backgroundColor: AppColors.black,
+      iconTheme: IconThemeData(color: AppColors.gold),
+    ),
   );
 }

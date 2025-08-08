@@ -13,4 +13,9 @@ class AppAssets {
   static const String quranTextFeild = "assets/images/quran-Textfield.png";
   static const String mostRecentImage = "assets/images/most_recent_image.png";
   static const String vectorImage = "assets/images/Vector_Image.png";
+  static const String cornerLeft = "assets/images/cornerLeft.png";
+  static const String cornerRight = "assets/images/cornerRight.png";
+  static const String bottomImage = "assets/images/img_bottom_decoration.png";
+
+
 }

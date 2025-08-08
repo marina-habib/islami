@@ -19,5 +19,15 @@ class AppStyle {
     fontWeight: FontWeight.bold,
     color: AppColors.black,
   );
+  static TextStyle bold20gold = GoogleFonts.elMessiri(
+    fontSize: 20,
+    fontWeight: FontWeight.bold,
+    color: AppColors.gold,
+  );
+  static TextStyle bold24gold = GoogleFonts.elMessiri(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+    color: AppColors.gold,
+  );
 
 }

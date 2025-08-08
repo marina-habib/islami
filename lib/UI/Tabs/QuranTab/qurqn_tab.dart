@@ -80,13 +80,14 @@ class QurqnTab extends StatelessWidget {
           ),
           SizedBox(height: height * 0.01),
           Text("Sura List", style: AppStyle.bold16Whiteb),
+          SizedBox(height: height * 0.01),
           Expanded(
             child: ListView.separated(
               padding: EdgeInsets.zero,
               itemBuilder: (context, index) {
-                return InkWell(onTap: (){
-                  Navigator.pushNamed(context, SuraDetailsScreen.routeName);
-                }, child: SuraItem(index: index));
+                return  InkWell(onTap:(){
+                  Navigator.pushNamed(context, SuraDetailsScreen.routeName,arguments: index);
+                },child: SuraItem(index: index));
               },
               separatorBuilder: (context, index) =>
                   SizedBox(height: width * 0.01),
