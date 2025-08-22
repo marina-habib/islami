@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:islamy/UI/Tabs/QuranTab/quran_resources.dart';
 import 'package:islamy/uitils/app_assets.dart';
-import 'package:islamy/uitils/app_textStyle.dart';
+import 'package:islamy/uitils/app_text_style.dart';
 
 class SuraItem extends StatelessWidget {
   int index;

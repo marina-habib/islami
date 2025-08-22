@@ -16,6 +16,8 @@ class AppAssets {
   static const String cornerLeft = "assets/images/cornerLeft.png";
   static const String cornerRight = "assets/images/cornerRight.png";
   static const String bottomImage = "assets/images/img_bottom_decoration.png";
-
-
+  static const String hadithCardBackGround =
+      "assets/images/HadithCardBackGround.png";
+  static const String sebhaHead = "assets/images/sebhaHead.png";
+  static const String sebhaBody = "assets/images/SebhaBody 1.png";
 }

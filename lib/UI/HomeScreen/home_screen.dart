@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:islamy/UI/Tabs/hadeith_tab.dart';
+import 'package:islamy/UI/Tabs/HadeethTab/hadeith_tab.dart';
 import 'package:islamy/UI/Tabs/QuranTab/qurqn_tab.dart';
 import 'package:islamy/UI/Tabs/radio_tab.dart';
-import 'package:islamy/UI/Tabs/sebha_tab.dart';
+import 'package:islamy/UI/Tabs/Sebha/sebha_tab.dart';
 import 'package:islamy/UI/Tabs/time_tab.dart';
 import 'package:islamy/uitils/app_assets.dart';
 import 'package:islamy/uitils/app_colors.dart';

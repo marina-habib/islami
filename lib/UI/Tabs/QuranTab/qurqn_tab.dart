@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:islamy/Caching/cashing.dart';
 import 'package:islamy/UI/SuraDetailsScreen/suraDetailsScreen.dart';
+import 'package:islamy/UI/Tabs/QuranTab/mostRecent.dart';
 import 'package:islamy/UI/Tabs/QuranTab/quran_resources.dart';
 import 'package:islamy/UI/Tabs/QuranTab/suraItem.dart';
 import 'package:islamy/uitils/app_colors.dart';
 import 'package:islamy/uitils/app_assets.dart';
-import 'package:islamy/uitils/app_textStyle.dart';
+import 'package:islamy/uitils/app_text_style.dart';
 
-class QurqnTab extends StatelessWidget {
-  const QurqnTab({super.key});
+class QurqnTab extends StatefulWidget {
+  QurqnTab({super.key});
+
+  @override
+  State<QurqnTab> createState() => _QurqnTabState();
+}
+
+class _QurqnTabState extends State<QurqnTab> {
+  List<int> filterList = List.generate(114, (index) => index);
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +29,10 @@ class QurqnTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TextField(
+            onChanged: (newText) {
+              search(newText);
+            },
+            style: TextStyle(color: AppColors.white),
             cursorColor: AppColors.gold,
             decoration: InputDecoration(
               enabledBorder: OutlineInputBorder(
@@ -41,43 +54,8 @@ class QurqnTab extends StatelessWidget {
             ),
           ),
           SizedBox(height: height * 0.02),
-          Text("Most Recently", style: AppStyle.bold16Whiteb),
-          SizedBox(height: height * 0.01),
-          SizedBox(
-            height: height * 0.16,
-            width: double.infinity,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) {
-                return Container(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-                  decoration: BoxDecoration(
-                    color: AppColors.gold,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Al-Anbiya", style: AppStyle.bold24black),
-                          SizedBox(height: height * 0.01),
-                          Text("الانبياء", style: AppStyle.bold24black),
-                          SizedBox(height: height * 0.01),
-                          Text("112 variees", style: AppStyle.bold14black),
-                        ],
-                      ),
-                      Image.asset(AppAssets.mostRecentImage),
-                    ],
-                  ),
-                );
-              },
-              separatorBuilder: (context, index) =>
-                  SizedBox(width: width * 0.02),
-              itemCount: 10,
-            ),
-          ),
+          MostRecent(),
+
           SizedBox(height: height * 0.01),
           Text("Sura List", style: AppStyle.bold16Whiteb),
           SizedBox(height: height * 0.01),
@@ -85,17 +63,41 @@ class QurqnTab extends StatelessWidget {
             child: ListView.separated(
               padding: EdgeInsets.zero,
               itemBuilder: (context, index) {
-                return  InkWell(onTap:(){
-                  Navigator.pushNamed(context, SuraDetailsScreen.routeName,arguments: index);
-                },child: SuraItem(index: index));
+                return InkWell(
+                  onTap: () {
+                    Cashing.saveLastSuraIndex(filterList[index]);
+                    Navigator.pushNamed(
+                      context,
+                      SuraDetailsScreen.routeName,
+                      arguments: filterList[index],
+                    );
+                  },
+                  child: SuraItem(index: filterList[index]),
+                );
               },
               separatorBuilder: (context, index) =>
                   SizedBox(height: width * 0.01),
-              itemCount: QuranResources.ayaNumberList.length,
+              itemCount: filterList.length,
             ),
           ),
         ],
       ),
     );
+  }
+
+  void search(String newText) {
+    List<int> searchFilterList = [];
+    for (int i = 0; i < QuranResources.arabicAuranList.length; i++) {
+      if (QuranResources.arabicAuranList[i].contains(newText)) {
+        searchFilterList.add(i);
+      }
+      if (QuranResources.englishQuranList[i].toLowerCase().contains(
+        newText.toLowerCase(),
+      )) {
+        searchFilterList.add(i);
+      }
+    }
+    filterList = searchFilterList;
+    setState(() {});
   }
 }
